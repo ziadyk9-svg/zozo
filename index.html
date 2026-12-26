@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zizo اليكتريك | إضاءة ليد بروفايل وكهرباء منازل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-2: #172033;
+      --accent-gold: #f59e0b;
+      --accent-blue: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 35%),
+                  radial-gradient(circle at top left, rgba(245, 158, 11, 0.12), transparent 35%),
+                  var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent-gold), #ea580c);
+      color: #090d16;
+      font-weight: 900;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand span.blue {
+      color: var(--accent-blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), #d97706);
+      color: #090d16;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent-gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+    }
+
+    .stat-box span {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+    }
+
+    .hero-card-body {
+      padding: 18px 20px;
+    }
+
+    .hero-card-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* LED Profile Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pill {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+    }
+
+    .pill.blue {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+    }
+
+    .info-box, .form-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .phone-highlight {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--bg-card-2);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+    }
+
+    .phone-highlight small {
+      display: block;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .phone-highlight a {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .msg.ok { color: var(--success); }
+    .msg.err { color: var(--danger); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Modal Login */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(440px, 100%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* معرض أعمال zizo اليكتريك */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gallery-card {
+      margin: 0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-media {
+      position: relative;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .zoom-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: #ff7a00;
+      color: #fff;
+    }
+
+    .gallery-card figcaption {
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      background: #141820;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 75vh;
+      margin: 0 auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin: 10px 0 0;
+      color: #e5e7eb;
+      font-size: 1rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-badge">Z</div>
+        <div>zizo <span class="blue">اليكتريك</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#led-profile">ليد بروفايل</a>
+        <a href="#home-electric">كهرباء منازل</a>
+        <a href="#gallery">أعمالنا</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+
+      <div class="nav-actions" id="authBox" style="display: none;"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <span class="tag">⚡ إضاءة خطية مودرن وتأسيس كهرباء متكامل</span>
+        <h1>حلول إضاءة <em>ليد بروفايل</em> وكهرباء منازل بأعلى أمان</h1>
+        <p>
+          في <strong>zizo اليكتريك</strong> ننفذ تصميمات الليد بروفايل المعمارية وتأسيس وتشطيب كهرباء الشقق والفلل بدقة، وتوزيع أحمال آمن، وخامات مضمونة.
+        </p>
+        <div class="hero-btns">
+          <a href="#led-profile" class="btn btn-primary">استكشف الليد بروفايل</a>
+          <a href="#contact" class="btn btn-outline">تواصل معنا الآن</a>
+        </div>
+        <div class="stats">
+          <div class="stat-box">
+            <strong>+5 أنواع</strong>
+            <span>بروفايل ألومنيوم وإضاءة</span>
+          </div>
+          <div class="stat-box">
+            <strong>100% أمان</strong>
+            <span>توزيع دوائر وقواطع معتمدة</span>
+          </div>
+          <div class="stat-box">
+            <strong>دعم سريع</strong>
+            <span>متابعة وتنفيذ ومقايسات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img
+          src="https://elwardany.shop/cdn/shop/files/4eced350d28fe74c6ab06357009ad6a7.webp?v=1760551108&width=713"
+          alt="إضاءة ليد بروفايل في السقف"
+        />
+        <div class="hero-card-body">
+          <h3>خطوط ضوئية متصلة بدون نقاط متقطعة</h3>
+          <p>دمج أنيق بين الجبس بورد والأسقف والجدران لإبراز التفاصيل المعمارية بلمسة عصرية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LED Profile Section -->
+    <section id="led-profile" class="container">
+      <div class="section-head">
+        <h2>صور وشرح أنواع الليد بروفايل (LED Profile)</h2>
+        <p>
+          الليد بروفايل عبارة عن مجرى ألومنيوم يثبّت بداخله شريط الليد (LED Strip) مع غطاء ديفيوزر (Diffuser) لتشتيت الضوء بنعومة، وحماية الشريط من الحرارة وتبديدها لعمر أطول.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <img
+            src="https://shahinlight.com/wp-content/uploads/2024/11/11.webp"
+            alt="ليد بروفايل سقف خطي"
+          />
+          <div class="card-body">
+            <span class="pill">دفن وسقف</span>
+            <h3>بروفايل دفن (Recessed Profile)</h3>
+            <p>
+              يُركّب غاطساً داخل الجبس بورد أو الأسقف المستعارة ليصبح خط الضوء مستوياً تماماً مع سطح السقف بدون بروز.
+            </p>
+            <ul>
+              <li>• مثالي للريسبشن، الممرات، والغرف المودرن.</li>
+              <li>• يعطي مظهراً معمارياً نظيفاً ومرتباً.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://safalighting.com/wp-content/uploads/2024/09/%D9%84%D9%8A%D8%AF-%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84.webp"
+            alt="ليد بروفايل جداري وسقفي"
+          />
+          <div class="card-body">
+            <span class="pill blue">جداري وديكوري</span>
+            <h3>بروفايل الجدران والمكتبات</h3>
+            <p>
+              يُستخدم لتحديد خطوط الحوائط، وحدات التلفاز، والدواليب لإضافة عمق بصري وإضاءة مساعدة مريحة للعين.
+            </p>
+            <ul>
+              <li>• يبرز خامات الخشب والرخام والدهانات.</li>
+              <li>• إمكانية التحكم في شدة الإضاءة (Dimmer).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://elwardany.shop/cdn/shop/files/3_21fed1b4-324d-466f-a34c-0ca48c7b99f5.webp?v=1760551108&width=713"
+            alt="إضاءة ليد بروفايل هندسية"
+          />
+          <div class="card-body">
+            <span class="pill">سطحي وزاوية</span>
+            <h3>بروفايل سطحي وزاوية (Surface & Corner)</h3>
+            <p>
+              يُثبّت مباشرة على الأسطح أو في أركان الجدران والأسقف دون الحاجة لتكسير عميق أو تجهيز تجويف كبير.
+            </p>
+            <ul>
+              <li>• سريع التركيب ومناسب للتعديلات بعد التشطيب.</li>
+              <li>• يشتت حرارة الليد ويمنع بهتان الإضاءة مبكراً.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Home Electrical Section -->
+    <section id="home-electric" class="container">
+      <div class="section-head">
+        <h2>صور وشرح كهرباء المنازل</h2>
+        <p>
+          تأسيس وتشطيب الكهرباء يبدأ من التخطيط الصحيح وحساب الأحمال لكل غرفة وجهاز لضمان استقرار التيار وحماية الأجهزة المنزلية.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <img
+            src="https://damgroupco.com/wp-content/uploads/2026/02/image-1.png"
+            alt="مراحل تأسيس كهرباء المنازل"
+          />
+          <div class="card-body">
+            <span class="pill blue">مرحلة التأسيس</span>
+            <h3>تخطيط المسارات والمواسير والعلب</h3>
+            <p>
+              تحديد أماكن البرايز والمفاتيح والإنارة، وتمديد خراطيم المواسير والعلب بعمق مناسب قبل سحب الأسلاك.
+            </p>
+            <ul>
+              <li>• فصل دوائر التكييف والسخان والأحمال العالية.</li>
+              <li>• تسهيل صيانة وسحب الكابلات مستقبلاً.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://www.dcsmasr.com/images/w1080/%D8%A7%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%AF%D9%8A_%D8%B3%D9%8A_%D8%A5%D8%B3_%D9%85%D8%B5%D8%B1_%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8_%D8%AA%D8%B5%D9%85%D9%8A%D9%85_%D9%84%D9%88%D8%AD%D8%A7%D8%AA_%D8%AA%D9%88%D8%B2%D9%8A%D8%B9_%D8%AA%D8%AC%D9%85%D9%8A%D8%B9_%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1_25.webp"
+            alt="لوحة توزيع الكهرباء والقواطع"
+          />
+          <div class="card-body">
+            <span class="pill">لوحة التوزيع والحماية</span>
+            <h3>تنظيم لوحة القواطع والأمان الكهربائي</h3>
+            <p>
+              تجميع وتسمية الخطوط داخل لوحة التوزيع وتركيب القواطع المناسبة ووسائل الحماية لتقليل مخاطر القفلة والتحميل الزائد.
+            </p>
+            <ul>
+              <li>• سهولة فصل أي خط عند الصيانة دون قطع باقي المنزل.</li>
+              <li>• اختبار العزل والتوصيلات قبل التسليم النهائي.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://www.aseskahraba.com/apartment-wiring-infographic-ar.png"
+            alt="دليل تأسيس كهرباء الشقة"
+          />
+          <div class="card-body">
+            <span class="pill blue">مرحلة التشطيب</span>
+            <h3>تركيب المفاتيح والبرايز ووحدات الإضاءة</h3>
+            <p>
+              المرحلة النهائية بعد الدهانات والجبس، وتشمل تركيب اللقـم، البرايز، السبوتات، والترانسفورمر الخاص بالليد.
+            </p>
+            <ul>
+              <li>• ضبط اتزان الإضاءة في كل غرفة.</li>
+              <li>• اختبار كامل للأحمال والفيش والإنارة.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="container">
+      <div class="section-head">
+        <h2>أعمالنا في الليد بروفايل والكهرباء</h2>
+        <p>اضغط على زر «تكبير» أو على الصورة لعرضها بحجم أكبر.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <div class="gallery-media">
+            <img src="work-1.jpg.jpeg" alt="تركيب ليد بروفايل حديث في السقف" loading="lazy">
+            <button type="button" class="zoom-btn" aria-label="تكبير الصورة 1">تكبير</button>
+          </div>
+          <figcaption>ليد بروفايل سقف 1</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-media">
+            <img src="work-2.jpg.jpeg" alt="تركيب إضاءة ليد بروفايل" loading="lazy">
+            <button type="button" class="zoom-btn" aria-label="تكبير الصورة 2">تكبير</button>
+          </div>
+          <figcaption>ليد بروفايل 2</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-media">
+            <img src="work-3.jpg.jpeg" alt="توزيع إضاءة داخلية" loading="lazy">
+            <button type="button" class="zoom-btn" aria-label="تكبير الصورة 3">تكبير</button>
+          </div>
+          <figcaption>إضاءة داخلية 3</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-media">
+            <img src="work-4.jpg.jpeg" alt="إضاءة سقف واسبوتات" loading="lazy">
+            <button type="button" class="zoom-btn" aria-label="تكبير الصورة 4">تكبير</button>
+          </div>
+          <figcaption>إضاءة سقف 4</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-media">
+            <img src="work-5.jpg.jpeg" alt="إضاءة واجهات خارجية" loading="lazy">
+            <button type="button" class="zoom-btn" aria-label="تكبير الصورة 5">تكبير</button>
+          </div>
+          <figcaption>واجهات خارجية 5</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-media">
+            <img src="work-6.jpg.jpeg" alt="تشطيب أعمال كهرباء" loading="lazy">
+            <button type="button" class="zoom-btn" aria-label="تكبير الصورة 6">تكبير</button>
+          </div>
+          <figcaption>تشطيب كهرباء 6</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+      <div class="section-head">
+        <h2>رقم التواصل وطلب مقايسة</h2>
+        <p>تواصل مباشرة مع <strong>zizo اليكتريك</strong> للاستفسار عن أسعار الليد بروفايل أو حجز معاينة وتأسيس كهرباء.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-box">
+          <h3>بيانات التواصل المباشر</h3>
+          <p style="color: var(--text-muted); margin-top: 6px;">
+            تواصل معنا مباشرة عبر الهاتف أو واتساب لحجز معاينة أو طلب عرض سعر.
+          </p>
+
+          <div class="phone-highlight">
+            <small>رقم التواصل الرئيسي (اتصال / واتساب)</small>
+            <a id="displayPhone" href="tel:+201212381694">+20 121 238 1694</a>
+          </div>
+
+          <div class="phone-highlight">
+            <small>رقم تواصل إضافي (اتصال / واتساب)</small>
+            <a id="displayPhone2" href="tel:+201099400113">+20 109 940 0113</a>
+          </div>
+
+          <div class="contact-actions">
+            <a id="callBtn" href="tel:+201212381694" class="btn btn-primary">اتصال مباشر</a>
+            <a id="waBtn" href="https://wa.me/201212381694" target="_blank" rel="noopener noreferrer" class="btn btn-outline">واتساب الرئيسي</a>
+            <a href="tel:+201099400113" class="btn btn-outline">اتصال بالرقم الثاني</a>
+            <a href="https://wa.me/201099400113" target="_blank" rel="noopener noreferrer" class="btn btn-outline">واتساب الرقم الثاني</a>
+          </div>
+        </div>
+
+        <form class="form-box" id="inquiryForm">
+          <h3>أرسل طلبك الآن</h3>
+          <div class="field">
+            <label for="clientName">الاسم</label>
+            <input id="clientName" type="text" placeholder="اكتب اسمك" required />
+          </div>
+          <div class="field">
+            <label for="clientPhone">رقم هاتفك</label>
+            <input id="clientPhone" type="tel" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div class="field">
+            <label for="serviceType">نوع الخدمة</label>
+            <select id="serviceType">
+              <option value="ليد بروفايل">تركيب ليد بروفايل</option>
+              <option value="تأسيس كهرباء منزل">تأسيس كهرباء منزل</option>
+              <option value="تشطيب وصيانة كهرباء">تشطيب وصيانة كهرباء</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="clientNotes">تفاصيل إضافية</label>
+            <textarea id="clientNotes" rows="3" placeholder="اكتب المساحة أو عدد الغرف أو ملاحظاتك"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+          <div class="msg" id="formMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- QR Box -->
+    <div id="qrBox" style="text-align: center; margin: 24px 0 32px;">
+      <p style="margin-bottom: 10px;">امسح الرمز لفتح موقع <strong>zizo اليكتريك</strong> مباشرة:</p>
+      <img
+        id="siteQrImg"
+        src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fziadyk9-svg.github.io%2Fzizo%2F"
+        alt="رمز QR لموقع zizo اليكتريك"
+        width="180"
+        height="180"
+        style="display: block; margin: 0 auto; background: #fff; padding: 8px; border-radius: 12px;"
+      />
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      جميع الحقوق محفوظة © <span id="year"></span> — <strong>zizo اليكتريك</strong>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="إغلاق">&times;</button>
+      <img id="lightboxImg" src="" alt="">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Login Modal (hidden in public build) -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true" style="display: none;">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>تسجيل الدخول — zizo اليكتريك</h3>
+        <button class="close-btn" id="closeLoginBtn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginName">الاسم الكامل</label>
+          <input id="loginName" type="text" placeholder="مثال: زياد محمد" required />
+        </div>
+        <div class="field">
+          <label for="loginContact">البريد الإلكتروني أو رقم الهاتف</label>
+          <input id="loginContact" type="text" placeholder="name@example.com أو 01xxxxxxxxx" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">دخول إلى الحساب</button>
+        <div class="msg" id="loginMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // إعدادات الاتصال والنشر
+    const ZIZO_PHONE = "201212381694";
+    const ZIZO_PHONE_DISPLAY = "+20 121 238 1694";
+    const ZIZO_PHONE_2 = "201099400113";
+    const ZIZO_PHONE_2_DISPLAY = "+20 109 940 0113";
+    const SHOW_PUBLIC_LOGIN = false;
+    const LIVE_SITE_URL = "https://ziadyk9-svg.github.io/zizo/";
+
+    const displayPhone = document.getElementById("displayPhone");
+    const displayPhone2 = document.getElementById("displayPhone2");
+    const callBtn = document.getElementById("callBtn");
+    const waBtn = document.getElementById("waBtn");
+    const qrImg = document.getElementById("siteQrImg");
+
+    if (displayPhone) {
+      displayPhone.textContent = ZIZO_PHONE_DISPLAY;
+      displayPhone.href = `tel:+${ZIZO_PHONE}`;
+    }
+    if (displayPhone2) {
+      displayPhone2.textContent = ZIZO_PHONE_2_DISPLAY;
+      displayPhone2.href = `tel:+${ZIZO_PHONE_2}`; } if (callBtn) { callBtn.href = `tel:+${ZIZO_PHONE}`;
+    }
+    if (waBtn) {
+      waBtn.href = `https://wa.me/${ZIZO_PHONE}?text=${encodeURIComponent("مرحباً zizo اليكتريك، أحتاج استفساراً بخصوص الخدمات.")}`;
+    }
+    if (qrImg && LIVE_SITE_URL.startsWith("https://")) {
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(LIVE_SITE_URL);
+    }
+
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // إخفاء وعزل واجهة الدخول للزوار في النسخة العامة
+    const authBox = document.getElementById("authBox");
+    const loginModal = document.getElementById("loginModal");
+    const closeLoginBtn = document.getElementById("closeLoginBtn");
+    const loginForm = document.getElementById("loginForm");
+    const loginMsg = document.getElementById("loginMsg");
+
+    if (!SHOW_PUBLIC_LOGIN && (location.hash.includes("admin") || location.search.includes("admin"))) {
+      location.replace(location.pathname);
+    }
+
+    function getUser() {
+      try {
+        return JSON.parse(localStorage.getItem("zizo_electric_user"));
+      } catch {
+        return null;
+      }
+    }
+
+    function renderAuth() {
+      if (!SHOW_PUBLIC_LOGIN) {
+        if (authBox) authBox.remove();
+        if (loginModal) loginModal.remove();
+        return;
+      }
+
+      const user = getUser();
+      if (user && user.name) {
+        authBox.innerHTML = `
+          <span class="user-chip">أهلاً، ${user.name}</span>
+          <button class="btn btn-outline" id="logoutBtn" type="button">خروج</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          localStorage.removeItem("zizo_electric_user");
+          renderAuth();
+        });
+      } else {
+        authBox.innerHTML = `
+          <button class="btn btn-primary" id="openLoginBtn" type="button">تسجيل الدخول</button>
+        `;
+        document.getElementById("openLoginBtn").addEventListener("click", openModal);
+      }
+    }
+
+    function openModal() {
+      if (!SHOW_PUBLIC_LOGIN || !loginModal) return;
+      loginMsg.textContent = "";
+      loginModal.style.display = "flex";
+      loginModal.classList.add("open");
+      loginModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      if (!loginModal) return;
+      loginModal.classList.remove("open");
+      loginModal.style.display = "none";
+      loginModal.setAttribute("aria-hidden", "true");
+    }
+
+    if (SHOW_PUBLIC_LOGIN && closeLoginBtn && loginModal && loginForm) {
+      closeLoginBtn.addEventListener("click", closeModal);
+      loginModal.addEventListener("click", (e) => {
+        if (e.target === loginModal) closeModal();
+      });
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("loginName").value.trim();
+        const contact = document.getElementById("loginContact").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (!name || !contact || password.length < 4) {
+          loginMsg.textContent = "يرجى إدخال البيانات بشكل صحيح (كلمة المرور 4 أحرف أو أكثر).";
+          loginMsg.className = "msg err";
+          return;
+        }
+
+        localStorage.setItem("zizo_electric_user", JSON.stringify({ name, contact }));
+        loginMsg.textContent = "تم تسجيل الدخول بنجاح!";
+        loginMsg.className = "msg ok";
+        renderAuth();
+        setTimeout(closeModal, 600);
+      });
+    }
+
+    renderAuth();
+
+    // Inquiry form
+    const inquiryForm = document.getElementById("inquiryForm");
+    const formMsg = document.getElementById("formMsg");
+    if (inquiryForm && formMsg) {
+      inquiryForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("clientName").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
+        const cleanPhone = phone.replace(/\D/g, "");
+        const service = document.getElementById("serviceType").value;
+        const notes = document.getElementById("clientNotes").value.trim();
+
+        if (!name || cleanPhone.length < 10) {
+          formMsg.textContent = "يرجى كتابة الاسم ورقم هاتف صحيح.";
+          formMsg.className = "msg err";
+          return;
+        }
+
+        const waText = `طلب جديد - zizo اليكتريك%0Aالاسم: ${encodeURIComponent(name)}\%0Aالهاتف: ${encodeURIComponent(phone)}%0Aالخدمة: ${encodeURIComponent(service)}\%0Aملاحظات: ${encodeURICom
